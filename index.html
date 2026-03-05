@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Avançado de Cadastro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+  background:linear-gradient(135deg,#4e73df,#1cc88a);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+
+body.dark{
+  background:#111;
+  color:#00ff88; /* VERDE NO DARK */
+}
+
+.container{
+  background:white;
+  width:1200px;
+  padding:30px;
+  border-radius:15px;
+}
+
+body.dark .container{
+  background:#1b1b1b;
+}
+
+.form,.filtros,.admin{
+  display:flex;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+input,select{
+  padding:8px;
+  border-radius:6px;
+  border:1px solid #ccc;
+}
+
+button{
+  padding:8px 12px;
+  border:none;
+  border-radius:6px;
+  background:#4e73df;
+  color:white;
+  cursor:pointer;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+
+.card{
+  background:#f1f1f1;
+  padding:10px;
+  border-radius:10px;
+  text-align:center;
+  color:black;
+}
+
+body.dark .card{
+  background:rgb(51, 50, 50);
+  color:#00ff88;
+}
+
+.card h3{color:#00ff88;}
+
+.paginacao{margin-top:15px;}
+.stats{margin-top:15px;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Sistema Avançado</h1>
+
+<!-- MULTI LISTA -->
+<select id="categoria">
+<option value="Alunos">Alunos</option>
+<option value="Professores">Professores</option>
+<option value="Funcionarios">Funcionários</option>
+</select>
+
+<!-- FORM -->
+<div class="form">
+<input type="text" id="nome" placeholder="Nome">
+<input type="number" id="idade" placeholder="Idade">
+<button id="btnSalvar">Salvar</button>
+</div>
+
+<p id="erroNome"></p>
+<p id="erroIdade"></p>
+
+<!-- FILTROS -->
+<div class="filtros">
+<input type="text" id="filtroNome" placeholder="Nome">
+<input type="number" id="idadeMin" placeholder="Idade mínima">
+<input type="number" id="idadeMax" placeholder="Idade máxima">
+<button id="btnFavoritos">Mostrar Favoritos</button>
+</div>
+
+<button id="btnOrdenar">Ordenar ASC</button>
+<button id="btnTema">Tema</button>
+
+<!-- ADMIN -->
+<div class="admin">
+<input type="password" id="senhaAdmin" placeholder="Senha admin">
+<button id="btnLogin">Login</button>
+<button id="btnLogout" style="display:none;">Logout</button>
+</div>
+
+<div class="cards" id="lista"></div>
+
+<div class="paginacao">
+<button id="anterior">Anterior</button>
+<button id="proximo">Próximo</button>
+</div>
+
+<div class="stats" id="stats"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

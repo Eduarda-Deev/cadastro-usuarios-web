@@ -1,0 +1,56 @@
+# ===============================
+# Node.js (caso use npm futuramente)
+# ===============================
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ===============================
+# Logs
+# ===============================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===============================
+# Sistema Operacional
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# Arquivos de ambiente
+# ===============================
+.env
+.env.local
+.env.development
+.env.production
+
+# ===============================
+# Build / Dist
+# ===============================
+dist/
+build/
+
+# ===============================
+# Editor / IDE
+# ===============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===============================
+# Arquivos temporários
+# ===============================
+tmp/
+temp/
+.cache/
+
+# ===============================
+# Coverage (caso use testes)
+# ===============================
+coverage/
